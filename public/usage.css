@@ -1,0 +1,83 @@
+/* Uso en porcentajes: anillos del límite diario y semanal, y filas por modelo. */
+
+.usage-card { max-width: 520px; }
+.usage-list { gap: 18px; }
+.usage-rings { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ring {
+  --p: 0;
+  --c: var(--accent);
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 16px 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--surface-2, var(--surface)) 45%, transparent);
+  text-align: center;
+  animation: ring-in 0.5s var(--spring) both;
+}
+.ring + .ring { animation-delay: 80ms; }
+.ring.high { --c: #e8a23a; }
+.ring.full { --c: #e5484d; }
+.ring-dial {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  margin-bottom: 6px;
+  display: grid;
+  place-content: center;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, var(--surface) 76%, transparent 77% 100%),
+    conic-gradient(var(--c) calc(var(--p-anim, var(--p)) * 1%), color-mix(in srgb, var(--c) 14%, var(--border)) 0);
+  animation: ring-fill 1s var(--ease-out) both;
+}
+@property --p-anim { syntax: "<number>"; inherits: false; initial-value: 0; }
+@keyframes ring-fill { from { --p-anim: 0; } to { --p-anim: var(--p); } }
+@keyframes ring-in { from { opacity: 0; transform: translateY(6px) scale(0.97); } }
+.ring-dial b { font: 650 1.45rem/1 var(--font-sans, inherit); color: var(--text); font-variant-numeric: tabular-nums; }
+.ring-dial span { margin-top: 3px; font: 0.66rem var(--font-mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.ring-label { font-size: 0.95rem; }
+.ring-hint, .ring-note { color: var(--muted); font-size: 0.74rem; line-height: 1.35; }
+.ring.full .ring-note { color: #e5484d; }
+
+.usage-section { display: grid; gap: 8px; }
+.usage-section h3 { margin: 0; font-size: 0.82rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.usage-section-note { margin: -4px 0 0; color: var(--muted); font-size: 0.78rem; }
+.usage-rows { display: grid; gap: 8px; }
+.usage-card .meter .bar i { transition: width 0.8s var(--spring); }
+.meter-value { font-variant-numeric: tabular-nums; }
+
+/* Tarjeta del panel lateral según lo apurado del límite. */
+.plan-card[data-level="high"] .bar i { background: #e8a23a; }
+.plan-card[data-level="full"] .bar i { background: #e5484d; }
+.plan-card[data-level="full"] #plan-card-count { color: #e5484d; }
+
+@media (max-width: 460px) { .usage-rings { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .ring, .ring-dial { animation: none; } }
+
+/* ---------- Iniciar sesión con una cuenta ---------- */
+.auth-providers { display: flex; flex-direction: column; align-items: stretch; gap: 10px; width: 100%; margin-top: 4px; }
+.provider-btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 44px; padding: 0 18px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface, var(--bg)); color: var(--text);
+  font-weight: 600; font-size: 0.93rem;
+  transition: transform 0.18s var(--ease-out), border-color 0.18s, box-shadow 0.18s, background 0.18s;
+}
+.provider-btn:hover { border-color: color-mix(in srgb, var(--accent) 50%, var(--border)); box-shadow: 0 6px 18px -10px color-mix(in srgb, var(--accent) 60%, transparent); transform: translateY(-1px); }
+.provider-btn:active { transform: translateY(0) scale(0.99); }
+.provider-btn:disabled { opacity: 0.6; pointer-events: none; }
+.provider-mark { display: inline-flex; }
+.google-slot { display: flex; justify-content: center; min-height: 0; }
+.google-slot:empty { display: none; }
+.auth-or { display: flex; align-items: center; gap: 12px; width: 100%; margin: 4px 0 0; color: var(--muted); font-size: 0.8rem; }
+.auth-or::before, .auth-or::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+
+/* ---------- Dictado ---------- */
+.mic-toggle { position: relative; }
+.mic-toggle.listening { color: #fff; background: var(--error, #e5484d); box-shadow: 0 0 0 0 color-mix(in srgb, var(--error, #e5484d) 50%, transparent); animation: mic-pulse 1.4s var(--ease-out) infinite; }
+.mic-toggle.listening:hover { transform: none; background: var(--error, #e5484d); }
+@keyframes mic-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--error, #e5484d) 45%, transparent); } 100% { box-shadow: 0 0 0 12px transparent; } }
+@media (prefers-reduced-motion: reduce) { .mic-toggle.listening { animation: none; } }

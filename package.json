@@ -1,0 +1,14 @@
+{
+  "name": "qlever",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js"
+  },
+  "dependencies": {
+    "dompurify": "^3.5.1",
+    "express": "^4.21.2",
+    "marked": "^18.4.0"
+  }
+}

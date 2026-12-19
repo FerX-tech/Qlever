@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d14">
+  <title>Qlever</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="shortcut icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/geist-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="picker.css">
+  <link rel="stylesheet" href="study.css">
+  <link rel="stylesheet" href="images.css">
+  <link rel="stylesheet" href="extras.css">
+  <link rel="stylesheet" href="code.css">
+  <link rel="stylesheet" href="smart.css">
+  <link rel="stylesheet" href="usage.css">
+  <link rel="stylesheet" href="delight.css">
+  <link rel="stylesheet" href="memory.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <aside id="sidebar" class="sidebar" aria-label="Historial">
+    <div class="side-head">
+      <button id="side-new" class="side-new" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span>Nuevo chat</span>
+      </button>
+      <button id="new-folder" class="icon-btn" type="button" aria-label="Nueva carpeta" title="Nueva carpeta">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3.5 7A1.5 1.5 0 015 5.5h4.2l2 2.2H19A1.5 1.5 0 0120.5 9.2V17a1.5 1.5 0 01-1.5 1.5H5A1.5 1.5 0 013.5 17V7zM12 10.5v5M9.5 13h5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <label class="side-search">
+      <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="chat-search" type="search" placeholder="Buscar en tus chats" aria-label="Buscar en tus chats" autocomplete="off">
+    </label>
+    <div id="side-tools" class="side-tools" hidden></div>
+    <nav id="library" class="library" aria-label="Chats guardados"></nav>
+    <button id="plan-card" class="plan-card" type="button" aria-label="Ver tu uso y tu plan">
+      <span class="plan-card-top"><b id="plan-card-name">Plan Gratis</b><span id="plan-card-count"></span></span>
+      <span class="bar"><i id="plan-card-bar"></i></span>
+      <span class="plan-card-cta">Ver uso y planes</span>
+    </button>
+    <p class="side-foot">El historial se guarda en este dispositivo.</p>
+  </aside>
+  <div id="side-backdrop" class="side-backdrop"></div>
+
+  <div class="main">
+  <header class="topbar">
+    <div class="brand">
+      <button id="side-toggle" class="icon-btn" type="button" aria-label="Mostrar u ocultar el historial" title="Historial" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M5 4.5h14A1.5 1.5 0 0120.5 6v12a1.5 1.5 0 01-1.5 1.5H5A1.5 1.5 0 013.5 18V6A1.5 1.5 0 015 4.5zM9.5 4.5v15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <svg class="q-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="qmark-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b6cff"/><stop offset="0.6" stop-color="#ff7a59"/><stop offset="1" stop-color="#ffc857"/></linearGradient>
+        </defs>
+        <g class="q-letter" transform="translate(7.5 0)"><path d="M21.9 60Q19.94 60 18.67 59.23Q17.39 58.46 16.5 57.36Q15.61 56.27 14.93 55.14Q14.25 54.01 13.57 53.24Q12.89 52.47 11.94 52.47Q10.93 52.47 10.13 53.07Q9.33 53.66 8.65 54.43Q7.97 55.2 7.2 55.79Q6.43 56.39 5.42 56.39Q4 56.39 4 55.02Q4 54.01 5.16 53.04Q6.31 52.06 8.86 51.41L15.79 48.33Q16.39 48.03 16.36 47.73Q16.33 47.44 15.73 47.2Q12.65 46.01 10.87 42.4Q9.1 38.79 9.1 32.86Q9.1 28.47 10.1 24.27Q11.11 20.06 12.89 16.41Q14.67 12.77 17.01 9.96Q19.35 7.14 22.04 5.57Q24.74 4 27.59 4Q32.21 4 34.9 7.76Q37.6 11.53 37.6 18.93Q37.6 23.5 36.5 27.91Q35.41 32.33 33.48 36.09Q31.56 39.85 29.01 42.61Q26.46 45.36 23.56 46.73Q22.31 47.32 21.3 47.64Q20.3 47.97 18.99 48.62L15.44 50.28Q14.9 50.52 14.93 50.87Q14.96 51.23 15.56 51.47Q17.16 52.12 18.49 53.16Q19.82 54.19 21.16 54.96Q22.49 55.73 24.03 55.73Q25.75 55.73 27.05 54.58Q28.36 53.42 29.3 50.4Q29.54 49.63 30.13 49.63Q30.9 49.63 30.73 50.7Q29.9 54.9 27.5 57.45Q25.1 60 21.9 60ZM18.99 46.25Q21.19 46.25 23.29 44.5Q25.39 42.76 27.26 39.7Q29.13 36.65 30.55 32.65Q31.97 28.65 32.77 24.15Q33.57 19.64 33.57 15.02Q33.57 5.54 27.7 5.54Q25.51 5.54 23.41 7.29Q21.3 9.04 19.44 12.09Q17.57 15.14 16.15 19.14Q14.73 23.14 13.93 27.64Q13.13 32.15 13.13 36.77Q13.13 46.25 18.99 46.25Z" fill="url(#qmark-g)" stroke="url(#qmark-g)" stroke-width="2.6" stroke-linejoin="round"/></g>
+      </svg>
+      <span class="brand-name">Qlever</span>
+    </div>
+    <div class="top-actions">
+      <button id="usage" class="icon-btn" type="button" aria-label="Tu uso y tu plan" title="Uso y planes">
+        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M4.5 16.5a8 8 0 1115 0M12 13.5l3.5-4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="14" r="1.3" fill="currentColor"/></svg>
+      </button>
+      <button id="incognito" class="icon-btn" type="button" aria-pressed="false" aria-label="Modo incógnito" title="Modo incógnito">
+        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M12 3.5a7 7 0 00-7 7V20l2.3-1.6L9.7 20 12 18.4 14.3 20l2.4-1.6L19 20v-9.5a7 7 0 00-7-7z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="10.5" r="1.1" fill="currentColor"/><circle cx="14.5" cy="10.5" r="1.1" fill="currentColor"/></svg>
+      </button>
+      <button id="account" class="ghost-btn account" type="button"></button>
+      <button id="new-chat" class="ghost-btn" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span>Nuevo chat</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="scroller">
+    <div id="thread">
+      <p id="incognito-banner" class="incognito-banner" hidden>Modo incógnito · este chat no se guarda en el historial</p>
+      <section id="welcome">
+        <span class="orb orb-lg" id="hero-orb" aria-hidden="true"><i></i><i></i></span>
+        <h1>
+          <span id="greeting" style="--d:0">Hola.</span><br>
+          <span style="--d:2">Soy</span> <span class="grad" style="--d:3"><em>Qlever</em>,</span> <span style="--d:4">¿en</span> <span style="--d:5">qué</span> <span style="--d:6">te</span> <span style="--d:7">ayudo?</span>
+        </h1>
+        <div class="chips">
+          <button type="button" class="chip" style="--d:0" data-prompt="Explícame cómo funciona la inteligencia artificial, de forma sencilla.">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 18h5M10 21h4M12 3a6 6 0 00-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0012 3z"/></svg>
+            <span><b>Explícame algo</b><small>Cómo funciona la IA, en sencillo</small></span>
+          </button>
+          <button type="button" class="chip" style="--d:1" data-prompt="Dame 5 ideas originales para un proyecto de fin de semana.">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7L12 3zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>
+            <span><b>Dame ideas</b><small>Planes para el fin de semana</small></span>
+          </button>
+          <button type="button" class="chip" style="--d:2" data-prompt="Ayúdame a escribir un correo formal para pedir una reunión.">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 00-4-4L4 16v4zM13.5 6.5l4 4"/></svg>
+            <span><b>Escribe por mí</b><small>Un correo formal para una reunión</small></span>
+          </button>
+          <button type="button" class="chip" style="--d:3" data-action="attach">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 01-7.8-7.8l8.6-8.6a3.7 3.7 0 015.2 5.2l-8.6 8.6a1.8 1.8 0 01-2.6-2.6l7.9-7.9"/></svg>
+            <span><b>Analiza un archivo</b><small>Adjunta una imagen o un PDF</small></span>
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="drop" class="drop" hidden><div><span class="orb orb-sm" aria-hidden="true"></span>Suelta tus archivos aquí</div></div>
+
+  <footer class="dock">
+    <button id="to-bottom" class="to-bottom" type="button" aria-label="Ir al final" hidden>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div id="picker-backdrop" class="picker-backdrop" hidden></div>
+    <section id="picker" class="picker" role="dialog" aria-label="Modelo y esfuerzo" hidden>
+      <span class="picker-grip" aria-hidden="true"></span>
+      <div class="picker-col">
+        <h3 class="picker-title">Modelo</h3>
+        <div id="model" class="model-list" role="radiogroup" aria-label="Modelo"></div>
+      </div>
+      <div class="picker-col">
+        <h3 class="picker-title">Esfuerzo</h3>
+        <div id="effort" class="effort" role="slider" tabindex="0" aria-label="Esfuerzo" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="4">
+          <span class="effort-track" aria-hidden="true"><span class="effort-fill"></span><span class="effort-thumb"></span></span>
+          <div id="effort-list" class="effort-list"></div>
+        </div>
+        <p id="effort-about" class="effort-about"></p>
+      </div>
+      <footer class="picker-foot">
+        <span id="picker-summary" class="picker-summary"></span>
+        <button id="picker-done" class="picker-done" type="button">Listo</button>
+      </footer>
+    </section>
+    <form id="composer" class="composer">
+      <div id="tray" class="tray" hidden></div>
+      <div id="modes" class="modes" hidden></div>
+      <div id="image-studio" class="image-studio" hidden></div>
+      <textarea id="input" rows="1" placeholder="Pregúntale a Qlever…" aria-label="Mensaje" autofocus></textarea>
+      <div class="composer-bar">
+        <button id="attach" class="attach" type="button" aria-label="Adjuntar archivos" title="Adjuntar archivos">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 01-7.8-7.8l8.6-8.6a3.7 3.7 0 015.2 5.2l-8.6 8.6a1.8 1.8 0 01-2.6-2.6l7.9-7.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="image-mode" class="attach image-toggle" type="button" aria-pressed="false" aria-label="Crear una imagen" title="Crear una imagen">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="1.6" fill="currentColor"/><path d="M4.5 17.5l4.8-4.6 3.4 3.1 2.6-2.4 4.2 3.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="study" class="attach study-toggle" type="button" aria-pressed="false" aria-haspopup="menu" aria-label="Estudiar con Qlever" title="Estudiar con Qlever">
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M2.5 9.5L12 5l9.5 4.5L12 14 2.5 9.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6.5 11.8V16c1.5 1.4 3.4 2 5.5 2s4-.6 5.5-2v-4.2M21.5 9.5V15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="web-search" class="attach web-toggle" type="button" aria-pressed="false" aria-label="Buscar en la web" title="Buscar en la web" hidden>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 12h17M12 3.5c2.6 2.6 3.8 5.4 3.8 8.5s-1.2 5.9-3.8 8.5c-2.6-2.6-3.8-5.4-3.8-8.5s1.2-5.9 3.8-8.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="mic" class="attach mic-toggle" type="button" aria-pressed="false" aria-label="Dictar por voz" title="Dictar por voz" hidden>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="8.5" y="3" width="7" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 11.5a7 7 0 0014 0M12 18.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <input id="file" type="file" multiple hidden accept="image/*,application/pdf,text/*,.md,.csv,.json,.xml,.yml,.yaml,.js,.jsx,.ts,.tsx,.py,.java,.c,.h,.cpp,.cs,.go,.rs,.rb,.php,.sql,.sh,.log,.ini,.toml">
+        <button id="picker-btn" class="picker-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="picker" title="Elegir modelo y esfuerzo">
+          <span class="picker-dot" aria-hidden="true"></span>
+          <span class="picker-model" id="picker-model"></span>
+          <span class="picker-effort" id="picker-effort"></span>
+          <span class="level-bars" id="picker-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="effort-cost" id="effort-cost" title="Lo que gasta cada respuesta de tus límites con este esfuerzo" hidden></span>
+          <svg class="picker-chevron" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="send" class="send" type="submit" aria-label="Enviar">
+          <svg class="icon-send" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="icon-stop" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </form>
+    <p class="toast" id="toast" role="status" hidden></p>
+    <p class="caption" id="caption"></p>
+  </footer>
+  </div>
+
+  <div id="auth" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <button id="auth-close" class="icon-btn modal-close" type="button" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <span class="orb orb-md" aria-hidden="true"></span>
+      <h2 id="auth-title">Inicia sesión</h2>
+      <p class="modal-lead">Con tu cuenta, Qlever te saluda por tu nombre y mantiene tu historial separado.</p>
+      <div id="auth-providers" class="auth-providers" hidden></div>
+      <p id="auth-or" class="auth-or" hidden><span>o con tu correo</span></p>
+      <form id="auth-form" novalidate>
+        <label id="auth-name-field" hidden><span>Nombre</span><input id="auth-name" type="text" autocomplete="name" maxlength="60"></label>
+        <label><span>Correo electrónico</span><input id="auth-email" type="email" autocomplete="email" required maxlength="200"></label>
+        <label><span>Contraseña</span><input id="auth-password" type="password" autocomplete="current-password" required minlength="8" maxlength="200"></label>
+        <p id="auth-error" class="auth-error" role="alert" hidden></p>
+        <button id="auth-submit" class="primary-btn" type="submit">Entrar</button>
+      </form>
+      <p class="modal-switch"><span id="auth-switch-text">¿No tienes cuenta?</span> <button id="auth-switch" type="button">Créala gratis</button></p>
+    </div>
+  </div>
+
+  <div id="custom-modal" class="modal" hidden>
+    <div class="modal-card custom-card" role="dialog" aria-modal="true" aria-labelledby="custom-title">
+      <button class="icon-btn modal-close" type="button" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <h2 id="custom-title">Personaliza Qlever</h2>
+      <p class="modal-lead" id="custom-lead"></p>
+      <div id="custom-ideas" class="custom-ideas"></div>
+      <textarea id="custom-text" class="custom-text" rows="6" aria-label="Instrucciones para Qlever" placeholder="Por ejemplo: Soy estudiante de Biología. Explícame las cosas con ejemplos sencillos y háblame de tú."></textarea>
+      <p class="custom-count" id="custom-count"></p>
+      <button id="custom-save" class="primary-btn" type="button">Guardar</button>
+    </div>
+  </div>
+
+  <div id="usage-modal" class="modal" hidden>
+    <div class="modal-card usage-card" role="dialog" aria-modal="true" aria-labelledby="usage-title">
+      <button class="icon-btn modal-close" type="button" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <h2 id="usage-title">Tu uso</h2>
+      <p class="modal-lead" id="usage-lead"></p>
+      <div id="usage-list" class="usage-list"></div>
+      <p id="usage-note" class="usage-note"></p>
+      <button id="usage-plans" class="primary-btn" type="button">Ver planes</button>
+      <a id="usage-manage" class="link-btn" target="_blank" rel="noopener noreferrer" hidden>Gestionar suscripción, tarjeta y facturas ↗</a>
+    </div>
+  </div>
+
+  <div id="plans-modal" class="modal" hidden>
+    <div class="modal-card plans-card" role="dialog" aria-modal="true" aria-labelledby="plans-title">
+      <button class="icon-btn modal-close" type="button" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <h2 id="plans-title">Elige tu plan</h2>
+      <p class="modal-lead" id="plans-lead"></p>
+      <div id="plans-grid" class="plans-grid"></div>
+      <div id="checkout" class="checkout" hidden></div>
+    </div>
+  </div>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

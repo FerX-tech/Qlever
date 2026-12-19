@@ -1,0 +1,136 @@
+/* ---------- Detalles nuevos: Otras ideas, Guardados, inclinación, barra de lectura, despegue ---------- */
+
+/* Con el panel lateral abierto en el ordenador, «Nuevo chat» ya está arriba del panel: no se repite en la cabecera. */
+@media (min-width: 861px) {
+  body.side-open #new-chat { opacity: 0; transform: translateX(8px) scale(0.96); pointer-events: none; visibility: hidden; }
+  #new-chat { transition: opacity 0.3s var(--ease-out), transform 0.35s var(--spring), visibility 0s linear 0.3s; }
+  body:not(.side-open) #new-chat { transition: opacity 0.3s var(--ease-out), transform 0.35s var(--spring), visibility 0s; }
+}
+
+/* Otras ideas */
+.ideas-more {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: -18px; padding: 7px 15px; border-radius: 999px;
+  color: var(--muted); font-size: 0.86rem; font-weight: 500;
+  border: 1px solid transparent;
+  animation: rise 0.6s var(--ease-out) 1.25s backwards;
+  transition: color 0.2s, background 0.25s, border-color 0.25s, transform 0.3s var(--spring);
+}
+.ideas-more:hover { color: var(--accent); background: color-mix(in srgb, var(--surface) 70%, transparent); border-color: var(--border); transform: translateY(-1px); }
+.ideas-more:active { transform: scale(0.95); }
+.ideas-more.spin .ico { animation: ideas-spin 0.6s var(--spring); }
+@keyframes ideas-spin { from { transform: rotate(-180deg) scale(0.6); } }
+
+.chip.flip-out { animation: chip-out 0.23s ease-in var(--fd, 0ms) forwards; }
+.chip.flip-in { animation: dl-chip-in 0.5s var(--spring) backwards; }
+@keyframes chip-out { to { opacity: 0; transform: perspective(700px) rotateX(70deg) translateY(-6px); filter: blur(3px); } }
+@keyframes dl-chip-in { from { opacity: 0; transform: perspective(700px) rotateX(-70deg) translateY(8px); filter: blur(3px); } }
+
+/* Inclinación 3D con un brillo que sigue al ratón */
+.chip.tilting, .gen-image .gi-open.tilting {
+  transform: perspective(800px) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg)) translateY(-3px);
+  transition: transform 0.12s linear, border-color 0.25s, box-shadow 0.3s;
+}
+.gen-image .gi-open { transition: transform 0.5s var(--spring); transform-style: preserve-3d; }
+.gen-image .gi-open::before {
+  content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(400px circle at var(--sx, 50%) var(--sy, 50%), rgba(255, 255, 255, 0.22), transparent 55%);
+  opacity: 0; transition: opacity 0.3s; mix-blend-mode: soft-light;
+}
+.gen-image .gi-open.tilting::before { opacity: 1; }
+.gen-image .gi-open.tilting img { transform: none; }
+
+/* Barra de lectura bajo la cabecera */
+header.topbar { position: relative; }
+.read-progress {
+  position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3, var(--accent-2)));
+  transform-origin: left; transform: scaleX(var(--read, 0));
+  opacity: 0; transition: opacity 0.4s;
+  border-radius: 2px;
+}
+.read-progress.on { opacity: 0.85; }
+
+/* El botón de enviar despega */
+.send.launch .icon-send { animation: dl-launch 0.55s var(--ease-out); }
+@keyframes dl-launch {
+  0% { transform: none; }
+  35% { transform: translateY(-22px) scale(0.7); opacity: 0; }
+  36% { transform: translateY(18px) scale(0.7); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+.send.launch::after {
+  content: ""; position: absolute; inset: -4px; border-radius: inherit; pointer-events: none;
+  border: 2px solid var(--accent); animation: launch-ring 0.6s var(--ease-out) forwards;
+}
+.send { position: relative; }
+@keyframes launch-ring { from { opacity: 0.7; transform: scale(0.9); } to { opacity: 0; transform: scale(1.35); } }
+
+/* Notificaciones: entran con muelle y llevan su tiempo dibujado */
+.toast:not([hidden]) { animation: dl-toast-in 0.5s var(--spring); }
+.toast:not([hidden])::after {
+  content: ""; position: absolute; left: 14px; right: 14px; bottom: 5px; height: 2px; border-radius: 2px;
+  background: currentColor; opacity: 0.25; transform-origin: left; animation: toast-time 5s linear forwards;
+}
+
+@keyframes dl-toast-in { from { opacity: 0; transform: translateY(-16px) scale(0.92); } }
+@keyframes toast-time { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+/* Guardados */
+.save-btn.on { color: var(--accent); }
+.save-btn.on svg { fill: currentColor; }
+.save-btn.pop .ico { animation: dl-save-pop 0.55s var(--spring); }
+@keyframes dl-save-pop { 0% { transform: scale(0.6); } 50% { transform: scale(1.35) rotate(-8deg); } 100% { transform: none; } }
+
+.saved-card { width: min(640px, calc(100vw - 32px)); }
+.saved-card h2, .saved-card .modal-lead { text-align: center; }
+.saved-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; max-height: min(60vh, 560px); overflow: auto; width: 100%; text-align: left; }
+.saved-item {
+  padding: 14px 16px; border: 1px solid var(--border); border-radius: 16px;
+  background: color-mix(in srgb, var(--surface-2) 45%, transparent);
+  animation: rise 0.45s var(--ease-out) calc(var(--i, 0) * 45ms) backwards;
+  transition: border-color 0.2s, transform 0.3s var(--spring), opacity 0.26s, max-height 0.26s;
+}
+.saved-item:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); transform: translateY(-1px); }
+.saved-item.leaving { opacity: 0; transform: translateX(24px) scale(0.97); }
+.saved-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.saved-head b { font-weight: 600; font-size: 0.95rem; }
+.saved-head time { flex: none; color: var(--muted); font-size: 0.78rem; }
+.saved-text { margin: 6px 0 10px; color: var(--muted); font-size: 0.88rem; line-height: 1.5; white-space: pre-line; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.saved-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.saved-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
+  border: 1px solid var(--border); font-size: 0.82rem; font-weight: 500; color: var(--text);
+  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.25s var(--spring);
+}
+.saved-btn:hover { border-color: color-mix(in srgb, var(--accent) 50%, var(--border)); color: var(--accent); transform: translateY(-1px); }
+.saved-btn:active { transform: scale(0.95); }
+.saved-empty { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 26px 10px 8px; text-align: center; }
+.saved-empty[hidden] { display: none; }
+.saved-empty h3 { margin: 6px 0 0; font-size: 1rem; }
+.saved-empty p { margin: 0; color: var(--muted); font-size: 0.88rem; max-width: 34ch; }
+.saved-empty-art {
+  display: grid; place-items: center; width: 72px; height: 72px; border-radius: 22px; color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  animation: float-soft 3.2s ease-in-out infinite;
+}
+@keyframes float-soft { 50% { transform: translateY(-6px) rotate(-4deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .chip.tilting, .gen-image .gi-open.tilting { transform: none; }
+  .send.launch .icon-send, .send.launch::after, .toast:not([hidden]), .saved-item, .saved-empty-art, .save-btn.pop .ico { animation: none; }
+}
+:root[data-motion="calm"] .chip.tilting, :root[data-motion="calm"] .gen-image .gi-open.tilting { transform: none; }
+:root[data-motion="calm"] .send.launch .icon-send, :root[data-motion="calm"] .saved-empty-art { animation: none; }
+
+/* Móvil: la barra del mensaje tiene seis botones y el selector; se aprietan un poco para que nada se monte. */
+@media (max-width: 480px) {
+  .composer-bar { gap: 2px; }
+  .composer-bar .attach { width: 36px; height: 36px; flex: none; }
+  .composer-bar .picker-btn { min-width: 0; flex: 0 1 auto; margin-left: 2px; }
+  .composer-bar .send { margin-left: auto; flex: none; }
+  .composer-bar .picker-btn .level-bars { display: none; }
+}
+@media (max-width: 400px) {
+  .composer-bar .attach { width: 32px; height: 32px; }
+  .composer-bar .picker-btn .picker-chevron, .composer-bar .picker-btn .level-bars { display: none; }
+}
