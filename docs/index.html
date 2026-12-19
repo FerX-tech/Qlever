@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qlever · Tu asistente de inteligencia artificial</title>
+<meta name="description" content="Qlever responde, explica, escribe, programa, te ayuda a estudiar y crea imágenes. Con memoria, búsqueda en la web y cuatro modelos.">
+<meta name="theme-color" content="#08090f">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: "Geist"; font-weight: 400; font-display: swap; src: url("fonts/geist-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Geist"; font-weight: 500; font-display: swap; src: url("fonts/geist-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Geist"; font-weight: 600; font-display: swap; src: url("fonts/geist-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Geist"; font-weight: 700; font-display: swap; src: url("fonts/geist-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Geist Mono"; font-weight: 400; font-display: swap; src: url("fonts/geist-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Serif"; font-weight: 400; font-display: swap; src: url("fonts/instrument-serif-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url("fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); }
+
+:root {
+  --bg: #08090f; --surface: #11141f; --surface-2: #191d2c; --border: #252a3e;
+  --text: #eef0f8; --muted: #9aa0b8;
+  --accent: #8b6cff; --accent-2: #ff7a59; --accent-3: #ffc857;
+  --grad: linear-gradient(120deg, var(--accent), var(--accent-2) 60%, var(--accent-3));
+  --ease: cubic-bezier(.22, 1, .36, 1); --spring: cubic-bezier(.34, 1.56, .64, 1);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 17px/1.6 "Geist", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; }
+.wrap { width: min(1120px, 100% - 40px); margin: 0 auto; }
+
+/* Fondo: aurora que se mueve despacio */
+.aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.aurora i { position: absolute; width: 60vmax; aspect-ratio: 1; border-radius: 50%; filter: blur(90px); opacity: .32; animation: drift 26s ease-in-out infinite alternate; }
+.aurora i:nth-child(1) { background: var(--accent); top: -25vmax; left: -15vmax; }
+.aurora i:nth-child(2) { background: var(--accent-2); top: 10vmax; right: -25vmax; animation-duration: 32s; opacity: .22; }
+.aurora i:nth-child(3) { background: var(--accent-3); bottom: -35vmax; left: 20vmax; animation-duration: 38s; opacity: .14; }
+.aurora::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px); background-size: 26px 26px; mask-image: linear-gradient(to bottom, #000, transparent 70%); }
+@keyframes drift { to { transform: translate(8vmax, 6vmax) scale(1.15); } }
+
+/* Cabecera */
+header { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(16px); background: color-mix(in srgb, var(--bg) 70%, transparent); border-bottom: 1px solid transparent; transition: border-color .3s; }
+header.scrolled { border-color: var(--border); }
+.nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 400 1.7rem/1 "Instrument Serif", serif; }
+.brand img { width: 34px; height: 34px; border-radius: 10px; }
+.nav nav { display: flex; gap: 26px; align-items: center; }
+.nav nav a { text-decoration: none; color: var(--muted); font-size: .95rem; transition: color .2s; }
+.nav nav a:hover { color: var(--text); }
+.nav nav a.btn-main { color: #fff; }
+
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 999px; font-weight: 600; text-decoration: none; transition: transform .35s var(--spring), box-shadow .3s, background .3s; }
+.btn-main { background: var(--grad); color: #fff; box-shadow: 0 14px 40px -14px var(--accent); }
+.btn-main:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 20px 50px -14px var(--accent-2); }
+.btn-ghost { border: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 70%, transparent); }
+.btn-ghost:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 60%, var(--border)); }
+.btn svg { transition: transform .35s var(--spring); }
+.btn:hover svg { transform: translateX(4px); }
+.nav .btn { padding: 9px 18px; font-size: .92rem; }
+
+/* Portada */
+.hero { text-align: center; padding: 90px 0 70px; }
+.orb { position: relative; width: 140px; height: 140px; margin: 0 auto 34px; }
+.orb::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, var(--accent), var(--accent-2), var(--accent-3), var(--accent)); filter: blur(2px); animation: turn 9s linear infinite; box-shadow: 0 0 80px 10px color-mix(in srgb, var(--accent) 45%, transparent); }
+.orb::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.75), transparent 38%), radial-gradient(circle at 70% 80%, rgba(0,0,0,.35), transparent 55%); }
+.orb span { position: absolute; inset: -26px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); animation: turn 14s linear infinite reverse; }
+.orb span::after { content: ""; position: absolute; top: 8px; left: 50%; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-3); box-shadow: 0 0 12px var(--accent-3); }
+@keyframes turn { to { transform: rotate(360deg); } }
+.eyebrow { display: inline-block; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); font: 400 .8rem/1.4 "Geist Mono", monospace; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 22px; }
+h1 { font: 400 clamp(3rem, 9vw, 6.4rem)/.98 "Instrument Serif", serif; margin: 0 0 22px; letter-spacing: -.01em; }
+h1 em { font-style: italic; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+.lead { max-width: 640px; margin: 0 auto 36px; color: var(--muted); font-size: 1.2rem; }
+.cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+/* Maqueta del chat */
+.demo { margin: 70px auto 0; width: min(760px, 100%); padding: 22px; border-radius: 28px; border: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 75%, transparent); backdrop-filter: blur(14px); box-shadow: 0 40px 100px -40px rgba(0,0,0,.8); text-align: left; transform: perspective(1200px) rotateX(8deg); transition: transform .8s var(--ease); }
+.demo:hover { transform: perspective(1200px) rotateX(0); }
+.bubble { max-width: 80%; padding: 12px 16px; border-radius: 18px; margin-bottom: 14px; font-size: .98rem; opacity: 0; animation: pop .6s var(--spring) forwards; }
+.bubble.user { margin-left: auto; background: color-mix(in srgb, var(--accent) 22%, var(--surface-2)); animation-delay: .4s; }
+.bubble.ai { background: var(--surface-2); animation-delay: 1.3s; }
+.bubble.ai b { color: var(--accent-3); }
+.mem { display: inline-flex; gap: 8px; align-items: center; padding: 6px 12px; border-radius: 12px; font-size: .82rem; background: color-mix(in srgb, var(--accent) 14%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); opacity: 0; animation: pop .6s var(--spring) 2.2s forwards; }
+.composer { margin-top: 18px; display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 18px; border-radius: 20px; border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border)); color: var(--muted); font-size: .95rem; }
+.composer .send { margin-left: auto; width: 36px; height: 36px; border-radius: 50%; background: var(--grad); display: grid; place-items: center; color: #fff; }
+.typing::after { content: "|"; margin-left: 2px; animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes pop { from { opacity: 0; transform: translateY(12px) scale(.96); } to { opacity: 1; transform: none; } }
+
+/* Secciones */
+section { padding: 90px 0; }
+.head { text-align: center; max-width: 680px; margin: 0 auto 50px; }
+h2 { font: 400 clamp(2.3rem, 5vw, 3.6rem)/1.05 "Instrument Serif", serif; margin: 0 0 14px; }
+h2 em { font-style: italic; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.head p { color: var(--muted); margin: 0; font-size: 1.08rem; }
+
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.card { position: relative; padding: 26px; border-radius: 22px; border: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 70%, transparent); overflow: hidden; transition: transform .4s var(--spring), border-color .3s; }
+.card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(300px circle at var(--x, 50%) var(--y, 0%), color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 50%, var(--border)); }
+.card:hover::before { opacity: 1; }
+.card .ic { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; margin-bottom: 16px; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
+.card h3 { margin: 0 0 8px; font-size: 1.1rem; font-weight: 600; }
+.card p { margin: 0; color: var(--muted); font-size: .96rem; }
+
+.models { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.model { padding: 24px; border-radius: 22px; border: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 70%, transparent); transition: transform .4s var(--spring); }
+.model:hover { transform: translateY(-4px) rotate(-.6deg); }
+.model .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--grad); box-shadow: 0 0 18px var(--accent); margin-bottom: 16px; }
+.model h3 { margin: 0; font: 400 1.9rem/1.1 "Instrument Serif", serif; }
+.model small { display: block; color: var(--accent-3); font: 400 .75rem/1.4 "Geist Mono", monospace; text-transform: uppercase; letter-spacing: .06em; margin: 6px 0 12px; }
+.model p { margin: 0 0 14px; color: var(--muted); font-size: .94rem; }
+.bars { display: grid; gap: 6px; font: 400 .72rem/1 "Geist Mono", monospace; color: var(--muted); }
+.bar { display: grid; grid-template-columns: 70px 1fr; align-items: center; gap: 8px; }
+.bar i { display: block; height: 6px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+.bar i::after { content: ""; display: block; height: 100%; width: var(--v); background: var(--grad); border-radius: inherit; transform-origin: left; transform: scaleX(0); transition: transform 1.2s var(--ease) .2s; }
+.in .bar i::after { transform: scaleX(1); }
+
+.efforts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
+.efforts span { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); font-size: .9rem; color: var(--muted); }
+.efforts span:last-child { color: #fff; border-color: transparent; background: var(--grad); }
+
+.plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+.plan { display: flex; flex-direction: column; padding: 26px; border-radius: 22px; border: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 70%, transparent); transition: transform .4s var(--spring); }
+.plan:hover { transform: translateY(-4px); }
+.plan.star { border-color: transparent; background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--grad) border-box; border: 1.5px solid transparent; }
+.plan .tag { align-self: flex-start; padding: 4px 10px; border-radius: 999px; font: 400 .7rem/1.4 "Geist Mono", monospace; text-transform: uppercase; background: var(--grad); color: #fff; margin-bottom: 10px; }
+.plan h3 { margin: 0; font-size: 1.15rem; }
+.plan .price { font: 400 2.6rem/1.1 "Instrument Serif", serif; margin: 10px 0 2px; }
+.plan .price small { font: 400 .9rem "Geist", sans-serif; color: var(--muted); }
+.plan .year { color: var(--muted); font-size: .82rem; margin-bottom: 14px; min-height: 1.3em; }
+.plan ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: .92rem; color: var(--muted); }
+.plan li::before { content: "✓"; color: var(--accent-3); margin-right: 8px; }
+
+.final { text-align: center; padding: 100px 0 120px; }
+.final h2 { font-size: clamp(2.6rem, 7vw, 4.8rem); }
+
+footer { border-top: 1px solid var(--border); padding: 30px 0; color: var(--muted); font-size: .9rem; }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+footer a { color: var(--muted); }
+
+/* Aparición al bajar */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: var(--d, 0ms); }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .models, .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nav nav a:not(.btn) { display: none; }
+}
+@media (max-width: 560px) {
+  .grid, .models, .plans { grid-template-columns: 1fr; }
+  .hero { padding-top: 60px; }
+  .demo { transform: none; }
+  section { padding: 64px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal, .bubble, .mem { opacity: 1; transform: none; }
+  .bar i::after { transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#"><img src="icon.svg" alt="">Qlever</a>
+    <nav>
+      <a href="#funciones">Funciones</a>
+      <a href="#modelos">Modelos</a>
+      <a href="#planes">Planes</a>
+      <a class="btn btn-main" href="https://claude.ai/artifact/1jBVmFRhzqE5AdmKVEKwkn">Probar Qlever</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="orb" aria-hidden="true"><span></span></div>
+    <span class="eyebrow">Tu asistente de inteligencia artificial</span>
+    <h1>Pregunta lo que quieras.<br><em>Qlever</em> se encarga.</h1>
+    <p class="lead">Responde, explica, escribe, programa, te ayuda a estudiar y crea imágenes. Recuerda lo que le cuentas de ti y busca en la web cuando hace falta.</p>
+    <div class="cta">
+      <a class="btn btn-main" href="https://claude.ai/artifact/1jBVmFRhzqE5AdmKVEKwkn">Probar Qlever gratis
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-ghost" href="https://github.com/FerX-tech/qlever">Ver el código</a>
+    </div>
+
+    <div class="demo" aria-label="Ejemplo de conversación con Qlever">
+      <div class="bubble user">Hola, me llamo Lucía y soy vegetariana. ¿Qué ceno hoy?</div>
+      <div class="bubble ai">¡Hola, Lucía! Tres ideas rápidas: <b>wrap de hummus y verduras</b>, <b>revuelto de champiñones con espinacas</b> o una <b>crema de calabacín</b> en 15 minutos.</div>
+      <span class="mem">🧠 <span><b>Recordado:</b> Se llama Lucía · es vegetariana</span></span>
+      <div class="composer"><span class="typing" id="typing"></span><span class="send" aria-hidden="true">↑</span></div>
+    </div>
+  </div>
+
+  <section id="funciones">
+    <div class="wrap">
+      <div class="head reveal"><h2>Todo lo que necesitas, <em>en un chat</em></h2><p>Hecho para el día a día: estudiar, trabajar, crear o simplemente resolver dudas.</p></div>
+      <div class="grid">
+        <article class="card reveal"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5a3 3 0 00-3 3v.3A3 3 0 004 10.5a3 3 0 001 2.2 3 3 0 00.5 4.3A3 3 0 009 19.5a2.5 2.5 0 003-1V6a2.5 2.5 0 00-3-1.5z"/><path d="M15 4.5a3 3 0 013 3v.3a3 3 0 012 2.7 3 3 0 01-1 2.2 3 3 0 01-.5 4.3 3 3 0 01-3.5 2.5 2.5 2.5 0 01-3-1"/></svg></div><h3>Memoria</h3><p>Recuerda tu nombre, tus gustos y tus objetivos entre chats. Tú decides qué guarda y puedes borrarlo cuando quieras.</p></article>
+        <article class="card reveal" style="--d:80ms"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 3.8 5.4 3.8 8.5s-1.2 5.9-3.8 8.5c-2.6-2.6-3.8-5.4-3.8-8.5s1.2-5.9 3.8-8.5z"/></svg></div><h3>Busca en la web</h3><p>Para resultados, precios o noticias, busca por su cuenta y te deja las fuentes al final.</p></article>
+        <article class="card reveal" style="--d:160ms"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><h3>Respuestas visuales</h3><p>Gráficos interactivos, líneas de tiempo, guías paso a paso y recetas con ingredientes que puedes ir tachando.</p></article>
+        <article class="card reveal"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div><h3>Programación</h3><p>Código completo y con colores. Ejecuta JavaScript al momento, descárgalo o crea páginas web con vista previa.</p></article>
+        <article class="card reveal" style="--d:80ms"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M2.5 9.5L12 5l9.5 4.5L12 14 2.5 9.5z"/><path d="M6.5 11.8V16c1.5 1.4 3.4 2 5.5 2s4-.6 5.5-2v-4.2" stroke-linecap="round"/></svg></div><h3>Estudio</h3><p>Modo tutor, tarjetas de repaso, tests, resúmenes y un Centro de estudio con racha y logros.</p></article>
+        <article class="card reveal" style="--d:160ms"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4.5 17.5l4.8-4.6 3.4 3.1 2.6-2.4 4.2 3.9" stroke-linecap="round"/></svg></div><h3>Imágenes</h3><p>Crea ilustraciones en 13 estilos, de la acuarela al pixel art. Puedes editarlas con una frase.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="modelos">
+    <div class="wrap">
+      <div class="head reveal"><h2>Cuatro modelos, <em>un solo Qlever</em></h2><p>Elige la velocidad o la potencia que necesitas en cada momento.</p></div>
+      <div class="models">
+        <article class="model reveal"><div class="dot"></div><h3>Tenti 1.0</h3><small>El más rápido</small><p>Responde al instante. Para dudas rápidas, traducciones y el día a día.</p><div class="bars"><div class="bar">Rapidez<i style="--v:100%"></i></div><div class="bar">Potencia<i style="--v:40%"></i></div></div></article>
+        <article class="model reveal" style="--d:80ms"><div class="dot"></div><h3>Kale 1.0</h3><small>Equilibrado</small><p>Claro y completo. Para escribir, estudiar y programar.</p><div class="bars"><div class="bar">Rapidez<i style="--v:80%"></i></div><div class="bar">Potencia<i style="--v:60%"></i></div></div></article>
+        <article class="model reveal" style="--d:160ms"><div class="dot"></div><h3>Urel 1.0</h3><small>Equilibrado-alto</small><p>Razona con calma. Para trabajos largos y análisis.</p><div class="bars"><div class="bar">Rapidez<i style="--v:60%"></i></div><div class="bar">Potencia<i style="--v:80%"></i></div></div></article>
+        <article class="model reveal" style="--d:240ms"><div class="dot"></div><h3>Orys</h3><small>El más potente</small><p>Su respuesta más rigurosa, cuidando cada detalle.</p><div class="bars"><div class="bar">Rapidez<i style="--v:40%"></i></div><div class="bar">Potencia<i style="--v:100%"></i></div></div></article>
+      </div>
+      <div class="efforts reveal"><span>Bajo</span><span>Medio</span><span>Alto</span><span>Max</span><span>Ultra · se revisa antes de responder</span></div>
+    </div>
+  </section>
+
+  <section id="planes">
+    <div class="wrap">
+      <div class="head reveal"><h2>Empieza <em>gratis</em></h2><p>Ves en todo momento cuánto llevas de tu límite diario, semanal y de cada modelo, del 0 al 100 %.</p></div>
+      <div class="plans">
+        <article class="plan reveal"><h3>Gratis</h3><div class="price">0 €</div><div class="year">Para probar Qlever</div><ul><li>Tenti y Kale</li><li>Memoria y búsqueda en la web</li><li>Imágenes y archivos</li></ul></article>
+        <article class="plan star reveal" style="--d:80ms"><span class="tag">El más elegido</span><h3>Plus</h3><div class="price">2,99 € <small>/ mes</small></div><div class="year">o 29,90 € al año</div><ul><li>Urel y Orys</li><li>Esfuerzo Ultra</li><li>Instrucciones personalizadas</li><li>Editar imágenes</li></ul></article>
+        <article class="plan reveal" style="--d:160ms"><h3>Pro</h3><div class="price">8,99 € <small>/ mes</small></div><div class="year">o 89,90 € al año</div><ul><li>Mucho más uso y menos gasto por esfuerzo</li><li>Imágenes animadas</li><li>Para trabajar y estudiar en serio</li></ul></article>
+        <article class="plan reveal" style="--d:240ms"><h3>Ultra</h3><div class="price">19,99 € <small>/ mes</small></div><div class="year">o 199,90 € al año</div><ul><li>Casi todo sin límite</li><li>Lo mejor de cada modelo</li><li>Máxima calidad de imagen</li></ul></article>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap final reveal">
+    <h2>¿Empezamos?</h2>
+    <p class="lead">Escribe tu primera pregunta. Sin descargar nada.</p>
+    <a class="btn btn-main" href="https://claude.ai/artifact/1jBVmFRhzqE5AdmKVEKwkn">Probar Qlever
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Qlever</span><a href="https://github.com/FerX-tech/qlever">Código en GitHub</a></div>
+</footer>
+
+<script>
+  // Cabecera con línea al bajar
+  const header = document.getElementById('top');
+  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 10), { passive: true });
+  // Aparición al entrar en pantalla
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  // Brillo que sigue al ratón en las tarjetas
+  document.querySelectorAll('.card').forEach((card) => card.addEventListener('pointermove', (e) => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--x', `${e.clientX - r.left}px`);
+    card.style.setProperty('--y', `${e.clientY - r.top}px`);
+  }));
+  // El cuadro de mensaje escribe ejemplos
+  const ideas = ['Explícame la fotosíntesis…', '¿Quién ganó el último mundial?', 'Hazme un test del sistema solar…', 'Crea una imagen de un faro bajo la aurora…', 'Escribe un correo a mi jefe…'];
+  const box = document.getElementById('typing');
+  let i = 0, j = 0, back = false;
+  (function tick() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { box.textContent = ideas[0]; return; }
+    const word = ideas[i];
+    j += back ? -1 : 1;
+    box.textContent = word.slice(0, j);
+    let wait = back ? 25 : 55;
+    if (!back && j === word.length) { back = true; wait = 1600; }
+    else if (back && j === 0) { back = false; i = (i + 1) % ideas.length; wait = 400; }
+    setTimeout(tick, wait);
+  })();
+</script>
+</body>
+</html>
